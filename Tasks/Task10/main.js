@@ -17,13 +17,13 @@
 // })
 //
 //     //------classList.toggle()--------//
-    let hideButton = document.getElementById('hide');
-
-    hideButton.addEventListener("click", () => {
-        let isHidden = text.classList.toggle('is-hidden');
-        hideButton.innerText = isHidden ? 'Show' : 'Hide';
-
-    })
+//     let hideButton = document.getElementById('hide');
+//
+//     hideButton.addEventListener("click", () => {
+//         let isHidden = text.classList.toggle('is-hidden');
+//         hideButton.innerText = isHidden ? 'Show' : 'Hide';
+//
+//     })
 // //
 // //     #j693ca8
 // //
@@ -107,12 +107,12 @@
 //     створити конвертор ваги з кг в фунти. дані заповнюються через інпут. При введенні даних обрахунок стається миттєво, без натискань додаткових кнопок
 //
 //
-    const converter = document.getElementsByName('converter')[0];
-    const paragraphForConverter = document.createElement('p');
-    document.body.appendChild(paragraphForConverter);
-    converter.oninput = function (event) {
-        paragraphForConverter.innerText = +this.value * 2.2046 + ' ' + 'lb';
-    }
+//     const converter = document.getElementsByName('converter')[0];
+//     const paragraphForConverter = document.createElement('p');
+//     document.body.appendChild(paragraphForConverter);
+//     converter.oninput = function (event) {
+//         paragraphForConverter.innerText = +this.value * 2.2046 + ' ' + 'lb';
+//     }
 
 //
 //     #RbQGnH5DuC
@@ -124,23 +124,23 @@
 // addToLocalStorage(arrayName:string,objToAdd:any{}):void
 //
 
-    function addToLocalStorage(arrayName, objToAdd) {
-        if (localStorage.getItem(arrayName)) {
-            const parseArray = JSON.parse(localStorage.getItem(arrayName));
-            if (typeof objToAdd === 'object') {
-                parseArray.push(objToAdd);
-                localStorage.setItem(arrayName, JSON.stringify(parseArray))
-            }
-            ;
-        } else {
-            console.log("This array doesn't exist!");
-        }
-    };
-    localStorage.setItem('boss', JSON.stringify([{name: 'qw', age: 43}]));
-    addToLocalStorage('boss', {name: 'new', age: 90});
-    addToLocalStorage('aeg', {ta: 65});
-    addToLocalStorage('boss', {bv: 'roror'});
-
+    // function addToLocalStorage(arrayName, objToAdd) {
+    //     if (localStorage.getItem(arrayName)) {
+    //         const parseArray = JSON.parse(localStorage.getItem(arrayName));
+    //         if (typeof objToAdd === 'object') {
+    //             parseArray.push(objToAdd);
+    //             localStorage.setItem(arrayName, JSON.stringify(parseArray))
+    //         }
+    //         ;
+    //     } else {
+    //         console.log("This array doesn't exist!");
+    //     }
+    // };
+    // localStorage.setItem('boss', JSON.stringify([{name: 'qw', age: 43}]));
+    // addToLocalStorage('boss', {name: 'new', age: 90});
+    // addToLocalStorage('aeg', {ta: 65});
+    // addToLocalStorage('boss', {bv: 'roror'});
+    //
 
 //
 //
@@ -153,29 +153,29 @@
 //     При натисканні кнопки вся ця інформація зчитується і формується табличка з відповідним вмістом.
 
 
-    const table = document.createElement('table');
-    const tableForm = document.forms.table;
-
-    tableForm.onsubmit = function (event) {
-        table.innerText = '';
-        event.preventDefault();
-        const rows = +tableForm.rows.value;
-        const columns = +tableForm.columns.value;
-        const innerText = tableForm.content.value;
-        console.log(rows, columns);
-        for (let i = 0; i < rows; i++) {
-            const row = document.createElement('tr');
-            for (let j = 0; j < columns; j++) {
-                const column = document.createElement('td');
-                column.innerText = innerText;
-                row.appendChild(column);
-            }
-            table.appendChild(row);
-        }
-        tableForm.reset();
-    }
-
-    document.body.appendChild(table);
+    // const table = document.createElement('table');
+    // const tableForm = document.forms.table;
+    //
+    // tableForm.onsubmit = function (event) {
+    //     table.innerText = '';
+    //     event.preventDefault();
+    //     const rows = +tableForm.rows.value;
+    //     const columns = +tableForm.columns.value;
+    //     const innerText = tableForm.content.value;
+    //     console.log(rows, columns);
+    //     for (let i = 0; i < rows; i++) {
+    //         const row = document.createElement('tr');
+    //         for (let j = 0; j < columns; j++) {
+    //             const column = document.createElement('td');
+    //             column.innerText = innerText;
+    //             row.appendChild(column);
+    //         }
+    //         table.appendChild(row);
+    //     }
+    //     tableForm.reset();
+    // }
+    //
+    // document.body.appendChild(table);
 
 
 // #bq1zkx7WP
@@ -188,7 +188,20 @@
 //
 //     При перезавантаженні, яке відбулось раніше ніж минуло 10 секунд, нічого не відбувається
 
+    let blockElement = document.createElement('div');
+    let uahElement = +localStorage.getItem('item') || 100;
+    const currentTime = new Date().getTime();
+    const lastTime = Number(localStorage.getItem('last time'));
 
+    if (lastTime !== 0 && currentTime - lastTime > 10000) {
+        uahElement += 10;
+        localStorage.setItem('item', uahElement);
+    }
+
+    localStorage.setItem('last time', currentTime);
+
+    blockElement.innerText = uahElement + ' ' + 'UAH';
+    document.body.appendChild(blockElement);
 
 // #NKB0tgWIK1G
 //
@@ -202,7 +215,733 @@
 //
 //     При натисканні prev виводяться попередні 10 об'єктів
 
+    let locations = [
+        {
+            "title": "м. Київ",
+            "type": "city"
+        },
+        {
+            "title": "Житомирська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Харківська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Вінницька область",
+            "type": "oblast"
+        },
+        {
+            "title": "Чернігівська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Дніпропетровська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Черкаська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Волинська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Київська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Миколаївська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Рівненська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Сумська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Тернопільська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Краматорський район",
+            "type": "raion"
+        },
+        {
+            "title": "Кіровоградська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Хмельницька область",
+            "type": "oblast"
+        },
+        {
+            "title": "Запорізька область",
+            "type": "oblast"
+        },
+        {
+            "title": "Одеська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Полтавська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Львівська область",
+            "type": "oblast"
+        },
+        {
+            "title": "м. Кривий Ріг",
+            "type": "city"
+        },
+        {
+            "title": "Криворізька територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Івано-Франківська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Чернівецька область",
+            "type": "oblast"
+        },
+        {
+            "title": "Ізюмський район",
+            "type": "raion"
+        },
+        {
+            "title": "Бахмутська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Васильків",
+            "type": "city"
+        },
+        {
+            "title": "Васильківська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Білоцерківська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Біла Церква",
+            "type": "city"
+        },
+        {
+            "title": "Донецька область",
+            "type": "oblast"
+        },
+        {
+            "title": "Покровський район",
+            "type": "raion"
+        },
+        {
+            "title": "Уманська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Бахмутський район",
+            "type": "raion"
+        },
+        {
+            "title": "Закарпатська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Лубенська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Лубни",
+            "type": "city"
+        },
+        {
+            "title": "Полтавська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Полтава",
+            "type": "city"
+        },
+        {
+            "title": "м. Старокостянтинів",
+            "type": "city"
+        },
+        {
+            "title": "Старокостянтинівська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Миколаїв",
+            "type": "city"
+        },
+        {
+            "title": "Миколаївська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Торецька територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Кропивницький район",
+            "type": "raion"
+        },
+        {
+            "title": "Першотравенська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Нікопольська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Нікополь",
+            "type": "city"
+        },
+        {
+            "title": "м. Першотравенськ",
+            "type": "city"
+        },
+        {
+            "title": "Одеський район",
+            "type": "raion"
+        },
+        {
+            "title": "м. Черкаси",
+            "type": "city"
+        },
+        {
+            "title": "Черкаська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Добропільська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Херсонська область",
+            "type": "oblast"
+        },
+        {
+            "title": "Сумська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Суми",
+            "type": "city"
+        },
+        {
+            "title": "Первомайська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Краматорська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Макарівська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Краматорськ",
+            "type": "city"
+        },
+        {
+            "title": "Миргородська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Бориспіль",
+            "type": "city"
+        },
+        {
+            "title": "Броварська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Миргород",
+            "type": "city"
+        },
+        {
+            "title": "Бориспільська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Бровари",
+            "type": "city"
+        },
+        {
+            "title": "м. Вознесенськ",
+            "type": "city"
+        },
+        {
+            "title": "Коростенський район",
+            "type": "raion"
+        },
+        {
+            "title": "м. Первомайськ",
+            "type": "city"
+        },
+        {
+            "title": "Миронівська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Вознесенський район",
+            "type": "raion"
+        },
+        {
+            "title": "Синельниківський район",
+            "type": "raion"
+        },
+        {
+            "title": "Фастівська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Вознесенська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Житомирський район",
+            "type": "raion"
+        },
+        {
+            "title": "Дружківська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Фастів",
+            "type": "city"
+        },
+        {
+            "title": "Слов'янська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Запорізький район",
+            "type": "raion"
+        },
+        {
+            "title": "м. Слов'янськ",
+            "type": "city"
+        },
+        {
+            "title": "м. Кременчук",
+            "type": "city"
+        },
+        {
+            "title": "Ніжинський район",
+            "type": "raion"
+        },
+        {
+            "title": "м. Ватутіне",
+            "type": "city"
+        },
+        {
+            "title": "Ватутінська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Кременчуцька територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Пологівський район",
+            "type": "raion"
+        },
+        {
+            "title": "Дніпровська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Дніпро",
+            "type": "city"
+        },
+        {
+            "title": "Лозівський район",
+            "type": "raion"
+        },
+        {
+            "title": "Покровська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Обухів",
+            "type": "city"
+        },
+        {
+            "title": "Узинська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Шепетівський район",
+            "type": "raion"
+        },
+        {
+            "title": "Пирятинська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Сумський район",
+            "type": "raion"
+        },
+        {
+            "title": "Харківський район",
+            "type": "raion"
+        },
+        {
+            "title": "Жашківська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Пирятин",
+            "type": "city"
+        },
+        {
+            "title": "Павлоградський район",
+            "type": "raion"
+        },
+        {
+            "title": "Голованівський район",
+            "type": "raion"
+        },
+        {
+            "title": "Обухівська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Подільський район",
+            "type": "raion"
+        },
+        {
+            "title": "м. Охтирка",
+            "type": "city"
+        },
+        {
+            "title": "Мар'їнська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Мелітополь",
+            "type": "city"
+        },
+        {
+            "title": "Куп’янський район",
+            "type": "raion"
+        },
+        {
+            "title": "Святогірська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Рівне",
+            "type": "city"
+        },
+        {
+            "title": "Бородянська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Роздільнянський район",
+            "type": "raion"
+        },
+        {
+            "title": "Запорізька територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Шосткинська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Болградський район",
+            "type": "raion"
+        },
+        {
+            "title": "Прилуцький район",
+            "type": "raion"
+        },
+        {
+            "title": "Олешківська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Березівський район",
+            "type": "raion"
+        },
+        {
+            "title": "Очаківська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Смілянська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Очаків",
+            "type": "city"
+        },
+        {
+            "title": "Рівненська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Первомайський район",
+            "type": "raion"
+        },
+        {
+            "title": "Ізмаїльський район",
+            "type": "raion"
+        },
+        {
+            "title": "Сквирська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Шостка",
+            "type": "city"
+        },
+        {
+            "title": "Мелітопольська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Маріупольський район",
+            "type": "raion"
+        },
+        {
+            "title": "Охтирська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Білгород-Дністровський район",
+            "type": "raion"
+        },
+        {
+            "title": "м. Запоріжжя",
+            "type": "city"
+        },
+        {
+            "title": "м. Коростень",
+            "type": "city"
+        },
+        {
+            "title": "Луганська область",
+            "type": "oblast"
+        },
+        {
+            "title": "м. Житомир",
+            "type": "city"
+        },
+        {
+            "title": "Курахівська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Черкаський район",
+            "type": "raion"
+        },
+        {
+            "title": "Новоград-Волинський район",
+            "type": "raion"
+        },
+        {
+            "title": "Костянтинівська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Переяславська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Новоукраїнський район",
+            "type": "raion"
+        },
+        {
+            "title": "Уманський район",
+            "type": "raion"
+        },
+        {
+            "title": "Коростенська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Переяслав",
+            "type": "city"
+        },
+        {
+            "title": "Шосткинський район",
+            "type": "raion"
+        },
+        {
+            "title": "Великоновосілківська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Чернігівський район",
+            "type": "raion"
+        },
+        {
+            "title": "Радомишльська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Вугледарська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Звенигородський район",
+            "type": "raion"
+        },
+        {
+            "title": "м. Конотоп",
+            "type": "city"
+        },
+        {
+            "title": "Вишгородська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Гребінківська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Сарненський район",
+            "type": "raion"
+        },
+        {
+            "title": "Бердянський район",
+            "type": "raion"
+        },
+        {
+            "title": "Миколаївський район",
+            "type": "raion"
+        },
+        {
+            "title": "Гостомелська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Дубровицька територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Українська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Сарненська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Воскресенська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Маріуполь",
+            "type": "city"
+        },
+        {
+            "title": "Чугуївський район",
+            "type": "raion"
+        },
+        {
+            "title": "Охтирський район",
+            "type": "raion"
+        },
+        {
+            "title": "Житомирська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "м. Сарни",
+            "type": "city"
+        },
+        {
+            "title": "Широківська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Славутицька територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Золотоніський район",
+            "type": "raion"
+        },
+        {
+            "title": "Конотопська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Волноваський район",
+            "type": "raion"
+        },
+        {
+            "title": "Донецький район",
+            "type": "raion"
+        },
+        {
+            "title": "Маріупольська територіальна громада",
+            "type": "hromada"
+        },
+        {
+            "title": "Вараський район",
+            "type": "raion"
+        },
+        {
+            "title": "м. Славутич",
+            "type": "city"
+        }
+    ];
 
+    const divList = document.createElement('div');
+    const prevBtn = document.createElement('button');
+    prevBtn.innerText = 'prev';
+    const nextBtn = document.createElement('button');
+    nextBtn.innerText = 'next';
+    let page = 0;
+
+    render = function () {
+        divList.innerText = '';
+        for (let i = page; i < page + 10 && i < locations.length; i++) {
+            const location = locations[i];
+            const locParagraph = document.createElement('p');
+            locParagraph.innerText = `${location.title} - ${location.type}`
+            divList.appendChild(locParagraph);
+        }
+    };
+    render();
+
+    nextBtn.addEventListener('click', function (event) {
+        if (page + 10 < locations.length) {
+            page += 10;
+            render();
+        }
+
+    })
+    prevBtn.addEventListener('click', function (event) {
+            if (page-10 >= 0) {
+                page -= 10;
+                render();
+
+            }
+        }
+    )
+
+
+    document.body.append(divList, prevBtn, nextBtn);
 
 
 }
